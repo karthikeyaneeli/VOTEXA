@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@theme {
+  --color-navy: #070b1f;
+  --color-panel: #0f1533;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+}
+body {
+  @apply bg-navy text-slate-200 font-sans antialiased;
+  background-image: radial-gradient(60rem 40rem at 10% -10%, rgb(139 92 246 / .18), transparent),
+    radial-gradient(50rem 40rem at 100% 0%, rgb(34 211 238 / .12), transparent);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+h1, h2, h3 { @apply font-display text-white tracking-tight; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed; }
+@layer components {
+  .glass { @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl shadow-xl shadow-black/20; }
+  .btn-primary { @apply btn text-white bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-600 hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/15 bg-white/5 text-slate-100 hover:bg-white/10; }
+  .btn-danger { @apply btn border border-rose-400/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-panel px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/60 [color-scheme:dark]; }
+  .label { @apply mb-1.5 block text-sm text-slate-400; }
+  .mono { @apply font-mono text-xs break-all; }
+}
+.fade-in { animation: fade .45s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
